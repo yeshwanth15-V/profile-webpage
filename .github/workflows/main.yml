@@ -1,11 +1,17 @@
-name: My First Pipeline
+name: Auto Deploy Website
 
-on: push
+on:
+  push:
+    branches: [ main ]
 
 jobs:
-  test:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print message
-        run: echo "YAML pipeline is working!"
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Deploy to GitHub Pages
+        run: |
+          echo "Website deployed automatically 🚀"
